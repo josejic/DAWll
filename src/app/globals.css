@@ -1854,7 +1854,7 @@ body {
 .dicas-btn-danger:active {
   transform: scale(0.97);
 }
-
+.video-thumb { width: 100%; border-radius: 10px; margin: 8px 0; }
 /* Perfil: cartão, avatar e edição */
 .perfil-card {
   width: 100%;
@@ -2016,8 +2016,8 @@ body {
 
   border-radius: var(--radius-pill);
 
-  background-color: var(--bg-warning);
-  color: var(--color-warning);
+  background-color: var(--color-warning);
+  color: var(--bg-info);
 
   font-size: 0.7rem;
   font-weight: 600;

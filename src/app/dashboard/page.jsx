@@ -36,32 +36,35 @@ export default function PainelGestao() {
     );
   }
 
+  async function responderFeedback(id) {
+    const feedback = feedbacks.find((item) => item.id === id);
+    const texto = feedback?.rascunho.trim();
 
-  function responderFeedback(id) {
-    setFeedbacks((listaAtual) =>
-      listaAtual.map((feedback) => {
+    if (!texto) return;
 
-        if (
-          feedback.id !== id ||
-          !feedback.rascunho.trim()
-        ) {
-          return feedback;
-        }
+    try {
+      const { data, error } = await supabase
+        .from("feedback")
+        .update({ resposta: texto })
+        .eq("id", id)
+        .select("id, resposta")
+        .single();
 
-        return {
-          ...feedback,
-          resposta: feedback.rascunho.trim(),
-          rascunho: "",
-        };
-      })
-    );
+      if (error) throw error;
+
+      setFeedbacks((listaAtual) =>
+        listaAtual.map((item) =>
+          item.id === data.id
+            ? { ...item, resposta: data.resposta, rascunho: "" }
+            : item
+        )
+      );
+    } catch (error) {
+      console.error("Erro ao responder feedback:", error);
+      alert("Não foi possível enviar a resposta. Tente novamente.");
+    }
   }
 
-
-
-  function salvarDados() {
-    alert("Dados salvos com sucesso!");
-  }
 
   useEffect(() => {
     buscarSolicitacoes();
@@ -71,19 +74,26 @@ export default function PainelGestao() {
 
 
   async function buscarFeedbacks() {
+<<<<<<< HEAD
    const { data, error } = await supabase.from("feedback").select("id, usuario_id, mensagem, categoria, criada_em, resposta").order("criada_em", { ascending: false });
+=======
+    const { data, error } = await supabase
+      .from("feedback")
+      .select("id, usuario_id, mensagem, categoria, criada_em, resposta")
+      .order("criada_em", { ascending: false });
+>>>>>>> 0c975d0 (102)
 
-  if (error) {
-    console.error("Erro ao buscar feedbacks:", error);
-    return;
-  }
+    if (error) {
+      console.error("Erro ao buscar feedbacks:", error);
+      return;
+    }
 
-  setFeedbacks(
-    (data ?? []).map((feedback) => ({
-      ...feedback,
-      rascunho: "",
-    }))
-  );
+    setFeedbacks(
+      (data ?? []).map((feedback) => ({
+        ...feedback,
+        rascunho: "",
+      }))
+    );
   }
 
 
@@ -400,11 +410,11 @@ export default function PainelGestao() {
 
         <div className="painel-lista">
 
-          {feedbacks.map((feedback, index) => (
+          {feedbacks.map((feedback) => (
 
             <article
               className="painel-feedback"
-              key={index}
+              key={feedback.id}
             >
 
               <strong>
