@@ -74,15 +74,7 @@ export default function PainelGestao() {
 
 
   async function buscarFeedbacks() {
-<<<<<<< HEAD
-   const { data, error } = await supabase.from("feedback").select("id, usuario_id, mensagem, categoria, criada_em, resposta").order("criada_em", { ascending: false });
-=======
-    const { data, error } = await supabase
-      .from("feedback")
-      .select("id, usuario_id, mensagem, categoria, criada_em, resposta")
-      .order("criada_em", { ascending: false });
->>>>>>> 0c975d0 (102)
-
+const { data, error } = await supabase.from("feedback").select("id, usuario_id, mensagem, categoria, criada_em, resposta").order("criada_em", { ascending: false });
     if (error) {
       console.error("Erro ao buscar feedbacks:", error);
       return;
