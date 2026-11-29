@@ -2156,6 +2156,28 @@ body {
 }
 
 /* Responsividade: celulares */
+/* Botão e overlay do menu mobile (ocultos no computador) */
+.admin-mobile-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: var(--radius-md);
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-mobile-toggle:hover {
+  background-color: var(--bg-app);
+}
+
+.admin-sidebar-overlay {
+  display: none;
+}
+
+/* Responsividade: celulares */
 @media (max-width: 640px) {
   .landing-title {
     font-size: 2rem;
@@ -2167,10 +2189,50 @@ body {
     gap: 1rem;
   }
 
+  .admin-topbar {
+    justify-content: space-between;
+    padding: 0 1rem;
+  }
+
+  .admin-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .admin-sidebar-toggle {
+    display: none;
+  }
+
   .admin-sidebar {
     position: fixed;
     z-index: 50;
+    top: 0;
+    bottom: 0;
     left: -260px;
+    width: 260px !important;
+    transition: left var(--transition-base);
+  }
+
+  .admin-layout--mobile-open .admin-sidebar {
+    left: 0;
+  }
+
+  /* Garante que os textos do menu apareçam no celular mesmo se recolhido antes */
+  .admin-layout--sidebar-collapsed .admin-sidebar-brand-copy,
+  .admin-layout--sidebar-collapsed .admin-nav-label {
+    display: block;
+  }
+
+  .admin-layout--sidebar-collapsed .admin-nav-item {
+    justify-content: flex-start;
+    padding: 0.7rem 0.85rem;
+  }
+
+  .admin-sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(20, 24, 22, 0.45);
+    z-index: 40;
   }
 
   .admin-content {
